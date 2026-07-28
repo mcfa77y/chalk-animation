@@ -1,0 +1,25 @@
+import { InstanceTracker } from "./InstanceTracker";
+export class FrameRate extends InstanceTracker {
+    current = 0;
+    speed;
+    delay;
+    controller = null;
+    constructor(delay, speed) {
+        super();
+        this.delay = delay;
+        this.speed = speed;
+    }
+    schedule(func) {
+        this.controller = setTimeout(func, this.delay / this.speed);
+    }
+    increment() {
+        this.current++;
+    }
+    clearFrames() {
+        if (this.controller) {
+            clearTimeout(this.controller);
+            this.controller = null;
+        }
+    }
+}
+//# sourceMappingURL=FrameRate.js.map

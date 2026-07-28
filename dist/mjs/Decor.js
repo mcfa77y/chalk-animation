@@ -1,0 +1,15 @@
+export class Decor {
+    static bound(target, _propertyKey, descriptor) {
+        const operation = descriptor.value;
+        if (operation) {
+            descriptor.value = operation.bind(target);
+        }
+    }
+    static chainable(instance, func) {
+        return (...params) => {
+            func(...params);
+            return instance;
+        };
+    }
+}
+//# sourceMappingURL=Decor.js.map
